@@ -33,7 +33,6 @@ ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
     'users',
-    'problems',
     'rest_framework',
     'django.contrib.admin',
     'django.contrib.auth',
