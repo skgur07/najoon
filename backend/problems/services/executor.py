@@ -21,16 +21,25 @@ def run_python_code(code: str, input_data: str):
             input=input_data,
             text=True,
             capture_output=True,
-            timeout=2
+            timeout=1
+
         )
 
         output = result.stdout.strip()
         error = result.stderr.strip()
 
-        return output, error
+        return {
+            "output": output,
+            "error": error,
+            "status": "OK" if not error else "RUNTIME_ERROR"
+        }
 
     except subprocess.TimeoutExpired:
-            return None, "TLE"
+            return {
+                "output": '',
+                "error": "TIMEOUT",
+                "status": "RUNTIME_ERROR"
+            }
 
     finally:
         if tmp_path and os.path.exists(tmp_path):
